@@ -4,15 +4,31 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
-  <title>Thomas Denning Bechier CV Développeur Full Stack</title>
-  <meta name="description" content="{{ site.description }}">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <!--
-    <link rel="manifest" href="site.webmanifest">
-    <link rel="apple-touch-icon" href="icon.png">
-    Place favicon.ico in the root directory
-    -->
+{%- if page.title %}
+  <title>{{ page.title }} · {{ site.title }}</title>
+{%- else %}
+  <title>{{ site.title }} · {{ site.tagline }}</title>
+{%- endif %}
+{%- if page.robots %}
+  <meta name="robots" content="{{ page.robots }}">
+{%- else %}
+  <meta name="description" content="{{ site.description }}">
+  <meta name="author" content="{{ site.title }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ site.title }} · {{ site.tagline }}">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ '/assets/images/thomas.jpeg' | absolute_url }}">
+  <meta property="og:image:alt" content="Photo de {{ site.title }}">
+  <meta property="profile:first_name" content="Thomas">
+  <meta property="profile:last_name" content="Denning Bechier">
+  <meta name="twitter:card" content="summary">
+  {% include structured-data.html %}
+{%- endif %}
 
  <link rel="stylesheet" href="/assets/css/icon-font/fontello.css">
  <link rel="stylesheet" href="/assets/css/styles.css">

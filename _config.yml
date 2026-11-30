@@ -1,12 +1,17 @@
 title: Thomas Denning Bechier
-email: shaylash@proton.me
-description: CV de Thomas Denning Bechier, développeur Full Stack.
+tagline: Lead développeur Full Stack
+description: >-
+  CV de Thomas Denning Bechier, lead développeur Full Stack senior chez
+  Satellite Multimedia : PHP, Symfony, Vue.js, Linux, IA locale.
+  Bilingue français-anglais.
 baseurl: ""
 url: "https://shaylash.github.io"
 github_username: shaylash
 
 markdown: kramdown
 theme: null
+plugins:
+  - jekyll-sitemap
 
 exclude:
   - Gemfile

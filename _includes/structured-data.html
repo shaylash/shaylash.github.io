@@ -1,0 +1,47 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": {{ "/" | absolute_url | jsonify }},
+  "name": {{ site.title | append: " · " | append: site.tagline | jsonify }},
+  "inLanguage": "fr",
+  "dateModified": {{ site.time | date_to_xmlschema | jsonify }},
+  "mainEntity": {
+    "@type": "Person",
+    "@id": {{ "/#person" | absolute_url | jsonify }},
+    "name": "Thomas Denning Bechier",
+    "givenName": "Thomas",
+    "familyName": "Denning Bechier",
+    "alternateName": "ShayLash",
+    "jobTitle": "Lead développeur senior Full Stack",
+    "description": {{ site.description | jsonify }},
+    "url": {{ "/" | absolute_url | jsonify }},
+    "image": {{ "/assets/images/thomas.jpeg" | absolute_url | jsonify }},
+    "worksFor": [
+      { "@type": "Organization", "name": "Satellite Multimedia" },
+      { "@type": "Organization", "name": "L.A.P La Soierie" }
+    ],
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "IDRAC École Supérieure de Commerce" },
+      { "@type": "CollegeOrUniversity", "name": "Cabrillo College" }
+    ],
+    "knowsLanguage": [
+      { "@type": "Language", "name": "Français", "alternateName": "fr" },
+      { "@type": "Language", "name": "Anglais", "alternateName": "en" },
+      { "@type": "Language", "name": "Espagnol", "alternateName": "es" }
+    ],
+    "knowsAbout": [
+      "PHP", "Symfony", "Laravel", "Yii", "MySQL", "PostgreSQL",
+      "JavaScript", "Vue.js", "Nuxt", "Node.js", "Webpack",
+      "Sylius", "PrestaShop", "Drupal", "WordPress", "Joomla",
+      "Administration de serveurs Linux", "Python", "Django", "Ruby on Rails",
+      "IA locale", "Ollama", "LM Studio", "Agents IA", "Automatisation"
+    ],
+    "sameAs": [
+      "https://github.com/shaylash",
+      "https://www.linkedin.com/in/thomas-bechier-02b2a313/",
+      "https://mastodon.social/@ShayLash"
+    ]
+  }
+}
+</script>
