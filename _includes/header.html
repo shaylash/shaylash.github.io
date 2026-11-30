@@ -5,6 +5,8 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 {%- if page.title %}
   <title>{{ page.title }} · {{ site.title }}</title>
 {%- else %}
@@ -22,11 +24,14 @@
   <meta property="og:title" content="{{ site.title }} · {{ site.tagline }}">
   <meta property="og:description" content="{{ site.description }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:image" content="{{ '/assets/images/thomas.jpeg' | absolute_url }}">
-  <meta property="og:image:alt" content="Photo de {{ site.title }}">
+  <meta property="og:image" content="{{ '/assets/images/og-card.jpg' | absolute_url }}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ site.title }}, {{ site.tagline | downcase }}">
   <meta property="profile:first_name" content="Thomas">
   <meta property="profile:last_name" content="Denning Bechier">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   {% include structured-data.html %}
 {%- endif %}
 
