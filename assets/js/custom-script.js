@@ -44,7 +44,7 @@ function setExpanded(button, expanded) {
 
 function initAvatarHover() {
   const image = document.querySelector(".avatar[data-hover-src]");
-  if (!image) {
+  if (!image || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     return;
   }
   const still = image.getAttribute("src");
