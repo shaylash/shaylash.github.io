@@ -111,6 +111,10 @@ body{
 	}
 }
 
+.no-js .collapse {
+	display: block;
+}
+
 .box-title {
 	@extend .d-flex;
 	@extend .justify-content-start;

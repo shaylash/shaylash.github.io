@@ -1,51 +1,58 @@
 ---
 ---
 
-document.addEventListener("DOMContentLoaded",function(){
+document.documentElement.classList.remove("no-js");
 
-  move()
-  gifHover()
-
-
+document.addEventListener("DOMContentLoaded", function () {
+  animateSkillBars();
+  initAccordion();
+  initAvatarHover();
 });
 
-function move() {
-  let elems = document.getElementsByClassName("progress-bar");
-
-  [].forEach.call(elems, function (el, index) {
-
-    let width = el.getAttribute("aria-valuemin");
-
-    let id = setInterval(frame, .0+index);
-
-    function frame() {
-      if (width >= el.getAttribute("aria-valuenow")) {
+function animateSkillBars() {
+  document.querySelectorAll(".progress-bar[data-level]").forEach(function (bar, index) {
+    const level = Number(bar.dataset.level);
+    let width = 0;
+    const id = setInterval(function () {
+      if (width >= level) {
         clearInterval(id);
-      } else {
-        width++;
-        el.style.width = width + '%';
+        return;
       }
-    }
+      width++;
+      bar.style.width = width + "%";
+    }, index);
   });
-
 }
 
-function gifHover() {
+function initAccordion() {
+  const buttons = document.querySelectorAll(".experiences [aria-controls]");
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      const opening = button.getAttribute("aria-expanded") !== "true";
+      buttons.forEach(function (other) {
+        setExpanded(other, false);
+      });
+      setExpanded(button, opening);
+    });
+  });
+}
 
-  let imageWrapper = document.getElementsByClassName("avatar-wrapper")[0];
-  let image = document.getElementsByClassName("avatar")[0];
+function setExpanded(button, expanded) {
+  button.setAttribute("aria-expanded", String(expanded));
+  document.getElementById(button.getAttribute("aria-controls")).classList.toggle("show", expanded);
+}
 
-
-  imageWrapper.addEventListener("mouseover", () => {
-    let src = image.src;
-
-    image.src = src.replace(/\.[^/.]+$/, ".gif")
-
-  })
-
-  imageWrapper.addEventListener("mouseout", () => {
-    let src = image.src;
-    image.src = src.replace(/\.[^/.]+$/, ".jpeg")
-  })
-
+function initAvatarHover() {
+  const image = document.querySelector(".avatar[data-hover-src]");
+  if (!image) {
+    return;
+  }
+  const still = image.getAttribute("src");
+  const animated = image.dataset.hoverSrc;
+  image.parentElement.addEventListener("mouseenter", function () {
+    image.src = animated;
+  });
+  image.parentElement.addEventListener("mouseleave", function () {
+    image.src = still;
+  });
 }
