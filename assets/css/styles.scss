@@ -96,6 +96,11 @@ body{
 	}
 }
 
+.check-list li {
+	display: flex;
+	column-gap: .834em;
+}
+
 .no-js .collapse {
 	display: block;
 }
