@@ -81,11 +81,13 @@ body{
 		}
 	}
 
+	.expTitle a,
+	.expContent a {
+		color: theme_color('light');
+		text-decoration: underline;
+	}
+
 	.expContent {
-		a {
-			color: theme_color('light');
-			text-decoration: underline;
-		}
 		&:last-of-type {
 			margin-bottom:0;
 		}
